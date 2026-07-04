@@ -1,0 +1,119 @@
+python3 axis_autotrack_step.py \
+  --model model_float32.onnx \
+  --labels labels.txt \
+  --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
+  --camera-ip 192.168.0.20 \
+  --conf 0.95 \
+  --confirm-frames 2 \
+  --hold-seconds 1.5 \
+  --ptz-min-speed 50 \
+  --ptz-max-speed 80 \
+  --ptz-step-seconds 0.30 \
+  --ptz-settle-seconds 0.60 \
+  --deadzone-x 0.18 \
+  --deadzone-y 0.18 \
+  --http-preview \
+  --no-display \
+  --show-candidates \
+  --invert-tilt
+
+
+
+python3 axis_autotrack_tracker.py  \
+  --model model_float32.onnx \
+  --labels labels.txt  \
+  --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF"  \ 
+  --camera-ip 192.168.0.20   --conf 0.95   --confirm-frames 2   --hold-seconds 1.5   \
+  --ptz-min-speed 50   \
+  --ptz-max-speed 80   \
+  --ptz-step-seconds 0.30   \
+  --ptz-settle-seconds 0.60  \
+  --deadzone-x 0.18   \
+  --deadzone-y 0.18   \
+  --tracker-min-score 0.55   \
+  --tracker-search-scale 4.0   \
+  --tracker-revalidate-seconds 0.85   \
+  --tracker-revalidate-conf 0.75   \
+  --tracker-max-misses 4   \
+  --http-preview   \
+  --no-display \
+  --invert-tilt
+
+
+
+python3 axis_autotrack_continuous.py \
+  --model model_float32.onnx \
+  --labels labels.txt \
+  --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
+  --camera-ip 192.168.0.20 \
+  --conf 0.99 \
+  --confirm-frames 5 \
+  --hold-seconds 1.5 \
+  --ptz-min-speed 10 \
+  --ptz-max-speed 80 \
+  --ptz-command-interval 0.12 \
+  --deadzone-x 0.22 \
+  --deadzone-y 0.22 \
+  --tracker-min-score 0.45 \
+  --tracker-search-scale 3.0 \
+  --tracker-revalidate-seconds 0.85 \
+  --tracker-revalidate-conf 0.75 \
+  --tracker-max-misses 4 \
+  --http-preview \
+  --no-display \
+  --show-candidates \
+  --invert-tilt
+  --duration 60 \
+  --log-csv logs/axis_test_001.csv \
+  --log-interval 0.10
+
+
+Melhoramento do tracker (teste):
+python3 axis_autotrack_continuous.py \
+  --model model_float32.onnx \
+  --labels labels.txt \
+  --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
+  --camera-ip 192.168.0.20 \
+  --conf 0.94 \
+  --confirm-frames 5 \
+  --hold-seconds 1.5 \
+  --ptz-min-speed 10 \
+  --ptz-max-speed 80 \
+  --ptz-command-interval 0.12 \
+  --deadzone-x 0.22 \
+  --deadzone-y 0.22 \
+  --tracker-min-score 0.80 \
+  --tracker-search-scale 3.0 \
+  --tracker-revalidate-seconds 0.85 \
+  --tracker-revalidate-conf 0.94 \
+  --http-preview \
+  --no-display \
+  --show-candidates \
+  --invert-tilt \
+  --duration 60 \
+  --log-csv logs/axis_test_03-conf94-tracker80.csv \
+  --log-interval 0.10
+
+
+Melhor tracker:
+python3 axis_autotrack_continuous.py \
+  --model model_float32.onnx \
+  --labels labels.txt \
+  --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
+  --camera-ip 192.168.0.20 \
+  --conf 0.94 \
+  --confirm-frames 5 \
+  --hold-seconds 1.5 \
+  --ptz-min-speed 10 \
+  --ptz-max-speed 80 \
+  --ptz-command-interval 0.12 \
+  --deadzone-x 0.22 \
+  --deadzone-y 0.22 \
+  --tracker-min-score 0.80 \
+  --tracker-search-scale 3.0 \
+  --tracker-revalidate-seconds 0.85 \
+  --tracker-revalidate-conf 0.94 \
+  --http-preview \
+  --no-display \
+  --show-candidates \
+  --invert-tilt

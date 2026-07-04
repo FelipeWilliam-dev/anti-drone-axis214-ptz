@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Logs and generated data
+logs/
+*.log
+*.csv
+
+# Local test outputs
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+*.mkv
+*.mjpg
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+
+# Large model files
+*.onnx
+*.pt
+*.pth
+*.engine
+*.tflite
+*.blob
+*.param
+*.bin
+
+# Local secrets/configs
+.env
+.env.*
+config.local.*
