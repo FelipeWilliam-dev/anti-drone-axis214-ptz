@@ -117,3 +117,31 @@ python3 axis_autotrack_continuous.py \
   --no-display \
   --show-candidates \
   --invert-tilt
+
+
+Baseline atual do projeto Axis Anti-Drone
+
+Arquivo principal:
+axis_autotrack_pid.py
+
+Execução normal:
+python3 axis_autotrack_pid.py
+
+Preview:
+http://127.0.0.1:8080
+
+Execução com log:
+python3 axis_autotrack_pid.py --duration 60 --log-csv logs/axis_pid_01.csv
+
+Configuração embutida no código:
+- Axis IP: 192.168.0.20
+- Stream: MJPEG
+- Modelo: model_float32.onnx
+- Labels: labels.txt
+- conf: 0.94
+- confirm-frames: 5
+- tracker-min-score: 0.80
+- tracker-revalidate-conf: 0.94
+- invert-tilt: True
+- invert-pan: False
+- PID inicial: Kp/Kd ativos, Ki = 0
