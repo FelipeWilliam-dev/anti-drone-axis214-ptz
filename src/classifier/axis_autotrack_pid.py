@@ -13,8 +13,8 @@ import axis_contour_onnx as base
 
 DEFAULT_AXIS_IP = "192.168.0.20"
 DEFAULT_CAMERA_URL = f"http://{DEFAULT_AXIS_IP}/axis-cgi/mjpg/video.cgi?resolution=CIF"
-DEFAULT_MODEL_PATH = Path("model_float32.onnx")
-DEFAULT_LABELS_PATH = Path("labels.txt")
+DEFAULT_MODEL_PATH = Path("models/classifier/model_float32.onnx")
+DEFAULT_LABELS_PATH = Path("models/classifier/labels.txt")
 
 def new_subtractor():
     return cv2.createBackgroundSubtractorMOG2(

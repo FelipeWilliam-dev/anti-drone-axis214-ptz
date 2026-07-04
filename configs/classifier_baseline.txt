@@ -1,4 +1,4 @@
-python3 axis_autotrack_step.py \
+python3 src/classifier/axis_autotrack_step.py \
   --model model_float32.onnx \
   --labels labels.txt \
   --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
@@ -19,7 +19,7 @@ python3 axis_autotrack_step.py \
 
 
 
-python3 axis_autotrack_tracker.py  \
+python3 src/classifier/axis_autotrack_tracker.py  \
   --model model_float32.onnx \
   --labels labels.txt  \
   --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF"  \ 
@@ -41,7 +41,7 @@ python3 axis_autotrack_tracker.py  \
 
 
 
-python3 axis_autotrack_continuous.py \
+python3 src/classifier/axis_autotrack_continuous.py \
   --model model_float32.onnx \
   --labels labels.txt \
   --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
@@ -69,7 +69,7 @@ python3 axis_autotrack_continuous.py \
 
 
 Melhoramento do tracker (teste):
-python3 axis_autotrack_continuous.py \
+python3 src/classifier/axis_autotrack_continuous.py \
   --model model_float32.onnx \
   --labels labels.txt \
   --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
@@ -96,7 +96,7 @@ python3 axis_autotrack_continuous.py \
 
 
 Melhor tracker:
-python3 axis_autotrack_continuous.py \
+python3 src/classifier/axis_autotrack_continuous.py \
   --model model_float32.onnx \
   --labels labels.txt \
   --camera "http://192.168.0.20/axis-cgi/mjpg/video.cgi?resolution=CIF" \
