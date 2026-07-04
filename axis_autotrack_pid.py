@@ -386,13 +386,13 @@ def main() -> None:
     parser.add_argument("--ptz-command-interval", default=0.12, type=float)
 
     # PID inicial: na prática começa como PD, com Ki = 0
-    parser.add_argument("--pid-kp-x", default=70.0, type=float)
-    parser.add_argument("--pid-ki-x", default=0.0, type=float)
-    parser.add_argument("--pid-kd-x", default=8.0, type=float)
+    parser.add_argument("--pid-kp-x", default=85.0, type=float)
+    parser.add_argument("--pid-ki-x", default=10.0, type=float)
+    parser.add_argument("--pid-kd-x", default=12.0, type=float)
 
-    parser.add_argument("--pid-kp-y", default=60.0, type=float)
-    parser.add_argument("--pid-ki-y", default=0.0, type=float)
-    parser.add_argument("--pid-kd-y", default=6.0, type=float)
+    parser.add_argument("--pid-kp-y", default=70.0, type=float)
+    parser.add_argument("--pid-ki-y", default=10.0, type=float)
+    parser.add_argument("--pid-kd-y", default=9.0, type=float)
 
     parser.add_argument("--pid-integral-limit", default=0.50, type=float)
 
