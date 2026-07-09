@@ -14,10 +14,6 @@ import cv2
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent.parent
 
-# O módulo axis_contour_onnx.py possui código de inicialização que lê o
-# próprio arquivo usando caminho relativo. Após a reorganização do projeto,
-# isso falha quando o script é executado a partir da raiz do repositório.
-# Por isso, importamos o módulo temporariamente a partir de src/classifier.
 _PREVIOUS_CWD = Path.cwd()
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))

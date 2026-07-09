@@ -52,15 +52,6 @@ build/
 dist/
 *.egg-info/
 
-# Large model files
-*.onnx
-*.pt
-*.pth
-*.engine
-*.tflite
-*.blob
-*.param
-*.bin
 
 # Local secrets/configs
 .env
