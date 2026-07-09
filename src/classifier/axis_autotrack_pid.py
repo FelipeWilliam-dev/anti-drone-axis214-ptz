@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -9,12 +11,30 @@ from pathlib import Path
 
 import cv2
 
-import axis_contour_onnx as base
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent.parent
+
+# O módulo axis_contour_onnx.py possui código de inicialização que lê o
+# próprio arquivo usando caminho relativo. Após a reorganização do projeto,
+# isso falha quando o script é executado a partir da raiz do repositório.
+# Por isso, importamos o módulo temporariamente a partir de src/classifier.
+_PREVIOUS_CWD = Path.cwd()
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    os.chdir(SCRIPT_DIR)
+    import axis_contour_onnx as base
+finally:
+    os.chdir(_PREVIOUS_CWD)
 
 DEFAULT_AXIS_IP = "192.168.0.20"
-DEFAULT_CAMERA_URL = f"http://{DEFAULT_AXIS_IP}/axis-cgi/mjpg/video.cgi?resolution=CIF"
-DEFAULT_MODEL_PATH = Path("models/classifier/model_float32.onnx")
-DEFAULT_LABELS_PATH = Path("models/classifier/labels.txt")
+DEFAULT_CAMERA_URL = (
+    f"http://{DEFAULT_AXIS_IP}/axis-cgi/mjpg/video.cgi?"
+    "resolution=CIF&fps=15"
+)
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "classifier" / "model_float32.onnx"
+DEFAULT_LABELS_PATH = PROJECT_ROOT / "models" / "classifier" / "labels.txt"
 
 def new_subtractor():
     return cv2.createBackgroundSubtractorMOG2(
@@ -387,11 +407,11 @@ def main() -> None:
 
     # PID inicial: na prática começa como PD, com Ki = 0
     parser.add_argument("--pid-kp-x", default=85.0, type=float)
-    parser.add_argument("--pid-ki-x", default=10.0, type=float)
+    parser.add_argument("--pid-ki-x", default=0.0, type=float)
     parser.add_argument("--pid-kd-x", default=12.0, type=float)
 
     parser.add_argument("--pid-kp-y", default=70.0, type=float)
-    parser.add_argument("--pid-ki-y", default=10.0, type=float)
+    parser.add_argument("--pid-ki-y", default=0.0, type=float)
     parser.add_argument("--pid-kd-y", default=9.0, type=float)
 
     parser.add_argument("--pid-integral-limit", default=0.50, type=float)
@@ -405,7 +425,7 @@ def main() -> None:
     parser.add_argument("--invert-tilt", default=True, action=argparse.BooleanOptionalAction)
 
     # Visualização
-    parser.add_argument("--show-candidates", dest="show_candidates", default=True, action=argparse.BooleanOptionalAction)
+    parser.add_argument("--show-candidates", dest="show_candidates", default=False, action=argparse.BooleanOptionalAction)
     parser.add_argument("--hold-seconds", default=1.5, type=float)
 
     # Tracker
@@ -421,7 +441,7 @@ def main() -> None:
     parser.add_argument("--http-preview", default=True, action=argparse.BooleanOptionalAction)
     parser.add_argument("--http-host", default="0.0.0.0")
     parser.add_argument("--http-port", default=8080, type=int)
-    parser.add_argument("--jpeg-quality", default=75, type=int)
+    parser.add_argument("--jpeg-quality", default=60, type=int)
 
     # Por padrão, roda sem janela OpenCV e usa preview HTTP
     parser.add_argument("--display", dest="no_display", action="store_false", default=True)
@@ -429,6 +449,11 @@ def main() -> None:
     parser.add_argument("--log-csv", default="")
     parser.add_argument("--log-interval", default=0.10, type=float)
     args = parser.parse_args()
+
+    print(f"[INFO] Projeto: {PROJECT_ROOT}", flush=True)
+    print(f"[INFO] Modelo: {args.model}", flush=True)
+    print(f"[INFO] Labels: {args.labels}", flush=True)
+    print(f"[INFO] Câmera: {args.camera}", flush=True)
 
     labels = base.load_labels(args.labels)
     if "drone" not in labels:
